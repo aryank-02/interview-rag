@@ -1,0 +1,30 @@
+# Docker Compose for Neural Archive RAG System
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - HF_HOME=/app/models_cache/huggingface
+    volumes:
+      - ./data:/app/data
+      - ./db:/app/db
+      - ./models_cache:/app/models_cache
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped

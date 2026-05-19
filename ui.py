@@ -7,6 +7,9 @@ from sklearn.decomposition import PCA
 import numpy as np
 import base64
 
+# Configurable API Endpoint
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+
 # Page Configuration
 st.set_page_config(
     page_title="Neural Archive",
@@ -278,7 +281,7 @@ with col_left:
             with st.spinner("INTEGRATING..."):
                 files = [("files", (f.name, f.getvalue())) for f in up_files]
                 try:
-                    requests.post("http://127.0.0.1:8000/upload", files=files)
+                    requests.post(f"{BACKEND_URL}/upload", files=files)
                     st.success("SUCCESS.")
                 except:
                     st.error("FAILED.")
@@ -360,7 +363,7 @@ with col_right:
                 st.session_state['last_form_query'] = query
                 with st.spinner("RECOVERING..."):
                     try:
-                        res = requests.post("http://127.0.0.1:8000/ask", json={"query": query})
+                        res = requests.post(f"{BACKEND_URL}/ask", json={"query": query})
                         if res.status_code == 200:
                             data = res.json()
                             st.session_state['last_answer'] = data.get('answer', "")
@@ -398,7 +401,7 @@ with col_right:
             if p_query and u_ans:
                 with st.spinner("ANALYZING..."):
                     try:
-                        res = requests.post("http://127.0.0.1:8000/evaluate", json={"query": p_query, "user_answer": u_ans})
+                        res = requests.post(f"{BACKEND_URL}/evaluate", json={"query": p_query, "user_answer": u_ans})
                         st.markdown(f"""
                             <div class="bento-card" style="border-top: 4px solid {ACCENT};">
                                 <span class="label-caps">EXPERT FEEDBACK</span>
