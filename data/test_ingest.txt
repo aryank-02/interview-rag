@@ -1,0 +1,15 @@
+### NEURAL RETRIEVAL SYSTEMS: ARCHITECTURAL OVERVIEW
+Neural retrieval leverages high-dimensional vector embeddings to bridge the gap between semantic intent and literal keywords.
+Unlike traditional BM25 algorithms, neural models capture the latent relationships between concepts.
+The system begins by chunking raw documents into optimized segments of 800 characters.
+Each segment is processed by a transformer model to generate a unique coordinate in 768-dimensional space.
+At query time, the user's intent is transformed into the same coordinate system.
+Similarity is calculated using cosine distance, identifying the most relevant "memories" in the archive.
+The 'Context Window Expansion' then retrieves immediate neighbors to ensure no technical nuance is lost.
+This process transforms static text into a living, searchable neural graph.
+Efficiency is maintained through batched embedding calls, reducing API latency by up to 40%.
+The final response is synthesized by an LLM grounded in these retrieved truths.
+This ensures accuracy, reduces hallucination, and provides a professional expert persona.
+NEURAL.ARCHIVE implements this pipeline with surgical precision for technical interview readiness.
+End of architectural segment.
+### DATA_INGESTION_TEST_v1.0
